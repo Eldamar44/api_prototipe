@@ -1,0 +1,25 @@
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: API-токен
+      description: "API-токен для заголовка Authorization: Bearer [access_token]"
+
+  parameters:
+    accountId:
+      name: account_id
+      in: path
+      required: true
+      description: API ID аккаунта
+      schema:
+        type: string
+      example: "ID аккаунта"
+    userId:
+      name: user_id
+      in: path
+      required: true
+      description: API ID пользователя
+      schema:
+        type: string
+      example: "ID пользователя"
