@@ -18,11 +18,10 @@
       display: none !important;
     }
 
-    /* Шапка */
     .klientiks-header {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 20px 20px 8px;
+      padding: 18px 20px 8px;
     }
 
     .brand-row {
@@ -30,11 +29,11 @@
       align-items: center;
       gap: 18px;
       border-bottom: 1px solid #2b3543;
-      padding-bottom: 14px;
+      padding-bottom: 12px;
     }
 
     .brand-logo {
-      height: 64px;
+      height: 60px;
       width: auto;
       background: #ffffff;
       padding: 6px 10px;
@@ -43,14 +42,14 @@
 
     .brand-title h1 {
       margin: 0 0 4px;
-      font-size: 22px;
+      font-size: 21px;
       color: #ffffff;
     }
 
     .brand-title p {
       margin: 0;
       color: #9fb0c2;
-      font-size: 14px;
+      font-size: 13.5px;
     }
 
     .badge {
@@ -63,6 +62,37 @@
       background: #16a8e1;
       color: #0b1218;
       vertical-align: middle;
+    }
+
+    /* Вкладки крупных разделов */
+    .section-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .section-tab {
+      background: #1c232b;
+      border: 1px solid #2b3543;
+      color: #c9d7e4;
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .section-tab:hover {
+      background: #242e38;
+      border-color: #3b4756;
+    }
+
+    .section-tab.active {
+      background: #16a8e1;
+      border-color: #16a8e1;
+      color: #06121c;
     }
 
     .quick-meta {
@@ -79,18 +109,6 @@
       border: 1px solid #2b3543;
       padding: 3px 9px;
       border-radius: 6px;
-    }
-
-    .auth-note {
-      margin-top: 10px;
-      background: #1c232b;
-      border: 1px solid #2b3543;
-      border-left: 4px solid #16a8e1;
-      border-radius: 8px;
-      padding: 9px 14px;
-      font-size: 13px;
-      line-height: 1.45;
-      color: #c9d7e4;
     }
 
     details.path-params {
@@ -139,6 +157,17 @@
       font-size: 13px;
     }
 
+    /* Поиск (filter) */
+    .swagger-ui .filter .operation-filter-input {
+      background: #11161b !important;
+      color: #e6edf3 !important;
+      border: 1px solid #3b4756 !important;
+      border-radius: 6px !important;
+      padding: 6px 10px !important;
+      margin: 8px 0 !important;
+      font-size: 13px;
+    }
+
     .swagger-ui .scheme-container {
       background: #1c232b !important;
       border: 1px solid #2b3543;
@@ -183,20 +212,20 @@
       font-weight: 400;
     }
 
-    /* Карточки методов */
+    /* Карточки методов (свёрнутые) */
     .swagger-ui .opblock {
       background: #1c232b !important;
       border: 1px solid #2b3543 !important;
       border-radius: 8px;
       box-shadow: none !important;
-      margin: 0 0 8px !important;
+      margin: 0 0 6px !important;
     }
     .swagger-ui .opblock.opblock-get {
       background: rgba(22, 168, 225, 0.06) !important;
       border-color: #16a8e1 !important;
     }
     .swagger-ui .opblock .opblock-summary {
-      padding: 6px 10px !important;
+      padding: 5px 10px !important;
       min-height: auto !important;
       border-color: #2b3543 !important;
     }
@@ -208,14 +237,14 @@
       color: #06121c !important;
       font-weight: 700;
       font-size: 12px;
-      padding: 4px 8px;
-      min-width: 54px;
+      padding: 3px 8px;
+      min-width: 50px;
       border-radius: 5px;
     }
     .swagger-ui .opblock-summary-path {
       color: #e6edf3 !important;
       font-weight: 600;
-      font-size: 13px !important;
+      font-size: 12.5px !important;
       padding: 0 6px !important;
     }
     .swagger-ui .opblock-summary-description {
@@ -241,7 +270,6 @@
       line-height: 1.4 !important;
     }
 
-    /* Шапка секции Параметры / Ответы */
     .swagger-ui .opblock-section-header {
       background: #161c22 !important;
       border: 1px solid #2b3543 !important;
@@ -282,7 +310,7 @@
       font-size: 12px !important;
     }
 
-    /* ===== КОМПАКТНАЯ ТАБЛИЦА ПАРАМЕТРОВ ===== */
+    /* Компактная таблица параметров */
     .swagger-ui table.parameters {
       width: 100% !important;
       border-collapse: collapse;
@@ -290,16 +318,11 @@
       padding: 0 !important;
       display: block;
     }
-
-    .swagger-ui table.parameters thead {
-      display: none; /* Убираем заголовки Имя/Описание, чтобы не занимали место */
-    }
-
+    .swagger-ui table.parameters thead { display: none; }
     .swagger-ui table.parameters tbody {
       display: block;
       width: 100%;
     }
-
     .swagger-ui table.parameters tbody tr.parameters {
       display: grid;
       grid-template-columns: 210px 1fr;
@@ -311,7 +334,6 @@
     .swagger-ui table.parameters tbody tr.parameters:last-child {
       border-bottom: none;
     }
-
     .swagger-ui table.parameters tbody td {
       display: block !important;
       padding: 0 !important;
@@ -320,7 +342,6 @@
       width: auto !important;
     }
 
-    /* Левая колонка: имя + тип + (in) в одну строку */
     .swagger-ui .parameters-col_name {
       font-size: 12.5px;
       line-height: 1.3;
@@ -336,7 +357,6 @@
       font-size: 13px !important;
       margin: 0 !important;
     }
-    /* Заменяем английское required на русское */
     .swagger-ui .parameter__name.required:after {
       content: " *обяз.";
       color: #ff7b72 !important;
@@ -355,7 +375,6 @@
       margin: 0 !important;
     }
 
-    /* Правая колонка: описание + пример в одну строку (до Try it out) */
     .swagger-ui .parameters-col_description {
       color: #c9d7e4 !important;
       font-size: 12.5px !important;
@@ -384,7 +403,7 @@
       font-size: 11.5px !important;
     }
 
-    /* Скрываем поля ввода до нажатия "Попробовать" */
+    /* До нажатия "Попробовать" — без полей ввода */
     .swagger-ui .opblock:not(.is-trying) .parameters-col_description input,
     .swagger-ui .opblock:not(.is-trying) .parameters-col_description select,
     .swagger-ui .opblock:not(.is-trying) .parameters-col_description textarea,
@@ -396,9 +415,9 @@
       display: none !important;
     }
 
-    /* После нажатия "Попробовать" (.is-trying) */
+    /* После нажатия "Попробовать" */
     .swagger-ui .opblock.is-trying .parameters-col_description .param-extra {
-      display: none !important; /* Прячем дублирующий текст "Пример: ..." и "Допустимые: ..." */
+      display: none !important;
     }
     .swagger-ui .opblock.is-trying .parameters-col_description > div:has(input),
     .swagger-ui .opblock.is-trying .parameters-col_description > div:has(select),
@@ -407,7 +426,6 @@
       margin-top: 5px;
     }
 
-    /* Поля ввода: компактные и тёмные */
     .swagger-ui input[type="text"],
     .swagger-ui input[type="email"],
     .swagger-ui input[type="password"],
@@ -426,7 +444,6 @@
       box-shadow: none !important;
     }
 
-    /* Блоки ответов и curl */
     .swagger-ui .responses-wrapper {
       background: transparent !important;
       padding: 4px 0 0 !important;
@@ -460,19 +477,14 @@
       border-radius: 6px;
     }
 
-    /* Модальное окно Authorize */
     .swagger-ui .modal-ux,
     .swagger-ui .auth-container {
       background: #1c232b !important;
       border: 1px solid #2b3543 !important;
       color: #e6edf3 !important;
     }
-    .swagger-ui .modal-ux-header h3 {
-      color: #ffffff !important;
-    }
-    .swagger-ui .modal-ux-header {
-      border-bottom: 1px solid #2b3543 !important;
-    }
+    .swagger-ui .modal-ux-header h3 { color: #ffffff !important; }
+    .swagger-ui .modal-ux-header { border-bottom: 1px solid #2b3543 !important; }
 
     #swagger-ui {
       max-width: 1200px;
@@ -488,8 +500,15 @@
       <img src="./logo.png" alt="Клиентикс CRM" class="brand-logo" />
       <div class="brand-title">
         <h1>Документация API Клиентикс CRM <span class="badge">REST API</span></h1>
-        <p>Интеграция с внешними приложениями через API. Все методы выполняются методом GET.</p>
+        <p>Все методы выполняются методом GET. Параметры передаются в URL (query string).</p>
       </div>
+    </div>
+
+    <div class="section-tabs" id="section-tabs">
+      <button class="section-tab active" data-url="./specs/add.yaml">Добавление сущности</button>
+      <button class="section-tab" data-url="./specs/get.yaml">Получение данных</button>
+      <button class="section-tab" data-url="./specs/edit.yaml">Редактирование сущности</button>
+      <button class="section-tab" data-url="./specs/stock.yaml">Работа со складом</button>
     </div>
 
     <div class="quick-meta">
@@ -499,13 +518,8 @@
       <span>📄 Выдача: <b>до 100</b> (по умолчанию 50, <code>limit</code>)</span>
     </div>
 
-    <div class="auth-note">
-      <strong>Как тестировать:</strong> нажмите <b>«Попробовать»</b> в карточке метода — появятся поля ввода.
-      Введённый токен хранится только в браузере. Настройки и токен: <code>Настройки → API</code> в CRM.
-    </div>
-
     <details class="path-params">
-      <summary>Форматы URL, параметры пути и правила query-параметров</summary>
+      <summary>Форматы URL и общие параметры пути</summary>
       <table>
         <tr><th>Способ вызова</th><th>URL</th></tr>
         <tr>
@@ -521,11 +535,6 @@
           <td><code>https://klientiks.ru/clientix/Restapi/{action}/a/{account_id}/u/{user_id}/t/{token}/m/{method}</code></td>
         </tr>
       </table>
-      <p style="margin:8px 0 0; color:#9fb0c2;">
-        <code>{action}</code>: <code>list</code> — получение, <code>add</code> — добавление, <code>edit</code> — редактирование.
-        <code>{method}</code> — сущность/метод (<code>Clients</code>, <code>Calls</code>, <code>Appointments</code>).
-        Query-параметры идут после <code>?</code> и разделяются <code>&amp;</code>.
-      </p>
     </details>
   </header>
 
@@ -533,15 +542,37 @@
 
   <script src="https://unpkg.com/swagger-ui-dist@5/swagger-ui-bundle.js" charset="UTF-8"></script>
   <script>
+    const sections = [
+      { url: "./specs/add.yaml", name: "Добавление сущности" },
+      { url: "./specs/get.yaml", name: "Получение данных" },
+      { url: "./specs/edit.yaml", name: "Редактирование сущности" },
+      { url: "./specs/stock.yaml", name: "Работа со складом" }
+    ];
+
     window.onload = () => {
       window.ui = SwaggerUIBundle({
-        url: "./swagger.yaml",
+        urls: sections,
+        "urls.primaryName": sections[0].name,
         dom_id: "#swagger-ui",
         deepLinking: true,
+        docExpansion: "list", // группы открыты, методы свёрнуты в одну строку
+        filter: true,         // поиск по методам
         presets: [SwaggerUIBundle.presets.apis]
       });
 
-      // Словарь перевода интерфейсных надписей Swagger UI
+      // Переключение вкладок разделов
+      const tabs = document.querySelectorAll(".section-tab");
+      tabs.forEach(tab => {
+        tab.addEventListener("click", () => {
+          tabs.forEach(t => t.classList.remove("active"));
+          tab.classList.add("active");
+          const url = tab.dataset.url;
+          window.ui.specActions.updateUrl(url);
+          window.ui.specActions.download(url);
+        });
+      });
+
+      // Перевод интерфейсных надписей
       const dict = {
         "Parameters": "Параметры",
         "Name": "Имя",
@@ -579,7 +610,9 @@
         "Available authorizations": "Доступные способы авторизации",
         "Logout": "Выйти",
         "Value": "Значение",
-        "Copy": "Копировать"
+        "Copy": "Копировать",
+        "Filter by tag": "Фильтр по разделу",
+        "Filter": "Поиск"
       };
 
       const skipParents = new Set(["CODE", "PRE", "SCRIPT", "STYLE"]);
@@ -591,19 +624,14 @@
           if (parent && parent.closest(".curl, .microlight, .highlight-code, .opblock-summary-path, .model-example")) return;
           const raw = node.nodeValue;
           const trimmed = raw.trim();
-          if (dict[trimmed]) {
-            node.nodeValue = raw.replace(trimmed, dict[trimmed]);
-          }
+          if (dict[trimmed]) node.nodeValue = raw.replace(trimmed, dict[trimmed]);
         } else if (node.nodeType === Node.ELEMENT_NODE) {
           if (skipParents.has(node.tagName)) return;
           if (node.classList && (node.classList.contains("curl") || node.classList.contains("microlight") || node.classList.contains("highlight-code") || node.classList.contains("opblock-summary-path"))) return;
-          for (const child of node.childNodes) {
-            translateNode(child);
-          }
+          for (const child of node.childNodes) translateNode(child);
         }
       }
 
-      // Перевод (path) / (query) / (header) и пометка блоков примеров/допустимых значений
       function enhanceSwagger() {
         document.querySelectorAll(".swagger-ui .parameter__in").forEach(el => {
           const t = el.textContent.trim();
@@ -611,7 +639,6 @@
           else if (t === "(query)") el.textContent = "(GET)";
           else if (t === "(header)") el.textContent = "(заголовок)";
         });
-
         document.querySelectorAll(".swagger-ui .parameters-col_description").forEach(td => {
           for (const child of td.children) {
             if (child.matches("input, select, textarea") || child.querySelector("input, select, textarea")) continue;
@@ -624,15 +651,11 @@
         });
       }
 
-      // Добавляет класс .is-trying к раскрытому методу, когда активен режим "Попробовать"
       function syncTryOutState() {
         document.querySelectorAll(".swagger-ui .opblock").forEach(opblock => {
           const btn = opblock.querySelector(".try-out__btn");
-          if (btn && btn.classList.contains("cancel")) {
-            opblock.classList.add("is-trying");
-          } else {
-            opblock.classList.remove("is-trying");
-          }
+          if (btn && btn.classList.contains("cancel")) opblock.classList.add("is-trying");
+          else opblock.classList.remove("is-trying");
         });
       }
 
@@ -643,20 +666,11 @@
         syncTryOutState();
       });
       observer.observe(root, { childList: true, subtree: true });
-
-      document.addEventListener("click", () => {
-        setTimeout(() => {
-          translateNode(root);
-          enhanceSwagger();
-          syncTryOutState();
-        }, 50);
-      });
-
-      setTimeout(() => {
+      document.addEventListener("click", () => setTimeout(() => {
         translateNode(root);
         enhanceSwagger();
         syncTryOutState();
-      }, 300);
+      }, 50));
     };
   </script>
 </body>
