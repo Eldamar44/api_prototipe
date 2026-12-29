@@ -313,7 +313,7 @@ components:
       type: http
       scheme: bearer
       bearerFormat: API Token
-      description: API-токен для заголовка Authorization: Bearer [access_token]
+      description: "API-токен для заголовка Authorization: Bearer [access_token]"
 
   parameters:
     accountId:
