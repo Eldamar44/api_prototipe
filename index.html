@@ -1,19 +1,295 @@
-<!-- HTML for static distribution bundle build -->
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8">
-    <title>Swagger UI</title>
-    <link rel="stylesheet" type="text/css" href="dist/swagger-ui.css" />
-    <link rel="stylesheet" type="text/css" href="dist/index.css" />
-    <link rel="icon" type="image/png" href="dist/favicon-32x32.png" sizes="32x32" />
-    <link rel="icon" type="image/png" href="dist/favicon-16x16.png" sizes="16x16" />
-  </head>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Документация API Клиентикс CRM</title>
+  <link rel="stylesheet" href="https://unpkg.com/swagger-ui-dist@5/swagger-ui.css" />
+  <style>
+    body {
+      margin: 0;
+      background-color: #14191f;
+      color: #e6edf3;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
 
-  <body>
-    <div id="swagger-ui"></div>
-    <script src="dist/swagger-ui-bundle.js" charset="UTF-8"> </script>
-    <script src="dist/swagger-ui-standalone-preset.js" charset="UTF-8"> </script>
-    <script src="dist/swagger-initializer.js" charset="UTF-8"> </script>
-  </body>
+    /* Скрываем стандартный верхний бар Swagger и блок Petstore */
+    .swagger-ui .topbar,
+    .swagger-ui .information-container {
+      display: none;
+    }
+
+    /* Наш кастомный заголовок */
+    .klientiks-header {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 28px 20px 12px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      border-bottom: 1px solid #2b3543;
+      padding-bottom: 20px;
+    }
+
+    .brand-logo {
+      height: 74px;
+      width: auto;
+      background: #ffffff;
+      padding: 8px 12px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.35);
+    }
+
+    .brand-title h1 {
+      margin: 0 0 6px;
+      font-size: 26px;
+      color: #ffffff;
+    }
+
+    .brand-title p {
+      margin: 0;
+      color: #9fb0c2;
+      font-size: 15px;
+    }
+
+    .badge {
+      display: inline-block;
+      margin-left: 8px;
+      padding: 2px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 999px;
+      background: #16a8e1;
+      color: #0b1218;
+      vertical-align: middle;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .info-card {
+      background: #1c232b;
+      border: 1px solid #2b3543;
+      border-radius: 10px;
+      padding: 16px 18px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .info-card h3 {
+      margin: 0 0 10px;
+      font-size: 15px;
+      color: #16a8e1;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .info-card ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .info-card li {
+      margin-bottom: 6px;
+    }
+
+    .endpoint {
+      display: block;
+      background: #11161b;
+      border: 1px solid #2b3543;
+      border-radius: 6px;
+      padding: 8px 10px;
+      margin: 6px 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px;
+      color: #c9d7e4;
+      word-break: break-all;
+    }
+
+    .tag-recommended {
+      color: #3fb950;
+      font-weight: 600;
+    }
+
+    .tag-legacy {
+      color: #f0883e;
+      font-weight: 600;
+    }
+
+    .tag-session {
+      color: #58a6ff;
+      font-weight: 600;
+    }
+
+    .quick-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 12px;
+      font-size: 13px;
+      color: #9fb0c2;
+    }
+
+    .quick-meta span {
+      background: #1c232b;
+      border: 1px solid #2b3543;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    details.path-params {
+      margin-top: 16px;
+      background: #1c232b;
+      border: 1px solid #2b3543;
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-size: 14px;
+    }
+
+    details.path-params summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: #16a8e1;
+    }
+
+    details.path-params table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+    }
+
+    details.path-params th,
+    details.path-params td {
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 1px solid #2b3543;
+      vertical-align: top;
+    }
+
+    details.path-params th {
+      color: #9fb0c2;
+      font-weight: 500;
+    }
+
+    code {
+      background: #11161b;
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: #7ee0ff;
+      font-size: 13px;
+    }
+
+    /* Отступ для самого Swagger UI */
+    #swagger-ui {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 10px 20px 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Кастомная шапка Клиентикс CRM -->
+  <header class="klientiks-header">
+    <div class="brand-row">
+      <img src="./logo.png" alt="Клиентикс CRM" class="brand-logo" />
+      <div class="brand-title">
+        <h1>Документация API Клиентикс CRM <span class="badge">REST API</span></h1>
+        <p>Настройте интеграцию с любым приложением, получив доступ к данным через API.</p>
+      </div>
+    </div>
+
+    <div class="quick-meta">
+      <span>⚡ Только метод <b>GET</b></span>
+      <span>🔑 Включение: <b>Настройки → API</b></span>
+      <span>📊 Лимит: <b>60 запросов/мин</b> на account_id с IP</span>
+      <span>📄 Выдача: <b>до 100</b> (по умолчанию 50, параметр <code>limit</code>)</span>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <h3>1. В авторизованной сессии</h3>
+        <p>Токен передавать не требуется.</p>
+        <span class="endpoint">https://klientiks.ru/clientix/Restapi/{action}/m/{method}</span>
+        <p style="margin:6px 0 0;"><span class="tag-session">Пример:</span></p>
+        <span class="endpoint">https://klientiks.ru/clientix/Restapi/list/m/getBalances</span>
+      </div>
+
+      <div class="info-card">
+        <h3>2. Вне сессии — Bearer-заголовок</h3>
+        <p><span class="tag-recommended">Рекомендуемый способ</span></p>
+        <span class="endpoint">https://klientiks.ru/clientix/Restapi/{action}/a/{account_id}/u/{user_id}/m/{method}</span>
+        <p style="margin:6px 0 0;">Заголовок:</p>
+        <span class="endpoint">Authorization: Bearer [access_token]</span>
+      </div>
+
+      <div class="info-card">
+        <h3>3. Вне сессии — токен в URL</h3>
+        <p><span class="tag-legacy">Устаревший способ</span> — не рекомендуется для новых интеграций (токен может попасть в логи и историю).</p>
+        <span class="endpoint">https://klientiks.ru/clientix/Restapi/{action}/a/{account_id}/u/{user_id}/t/{token}/m/{method}</span>
+      </div>
+    </div>
+
+    <details class="path-params">
+      <summary>Расшифровка параметров URL и правил передачи query-параметров</summary>
+      <table>
+        <tr>
+          <th>Параметр</th>
+          <th>Назначение</th>
+        </tr>
+        <tr>
+          <td><code>{action}</code></td>
+          <td><code>list</code> — получение данных, <code>add</code> — добавление сущности, <code>edit</code> — редактирование сущности</td>
+        </tr>
+        <tr>
+          <td><code>{method}</code></td>
+          <td>Метод или сущность API</td>
+        </tr>
+        <tr>
+          <td><code>{account_id}</code></td>
+          <td>API ID аккаунта (нужен вне авторизованной сессии)</td>
+        </tr>
+        <tr>
+          <td><code>{user_id}</code></td>
+          <td>API ID пользователя (нужен вне авторизованной сессии)</td>
+        </tr>
+        <tr>
+          <td><code>[access_token]</code></td>
+          <td>API-токен в HTTP-заголовке <code>Authorization: Bearer ...</code></td>
+        </tr>
+        <tr>
+          <td><code>{token}</code></td>
+          <td>API-токен в URL (только устаревший способ)</td>
+        </tr>
+      </table>
+      <p style="margin-bottom:0; color:#9fb0c2;">
+        Query-параметры передаются после знака <code>?</code>, несколько параметров разделяются символом <code>&amp;</code>.
+      </p>
+    </details>
+  </header>
+
+  <!-- Контейнер Swagger UI -->
+  <div id="swagger-ui"></div>
+
+  <script src="https://unpkg.com/swagger-ui-dist@5/swagger-ui-bundle.js" charset="UTF-8"></script>
+  <script>
+    window.onload = () => {
+      window.ui = SwaggerUIBundle({
+        url: "./swagger.yaml",
+        dom_id: "#swagger-ui",
+        deepLinking: true,
+        presets: [
+          SwaggerUIBundle.presets.apis
+        ]
+      });
+    };
+  </script>
+</body>
 </html>
