@@ -1,4 +1,4 @@
-  <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
@@ -13,13 +13,13 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
-    /* Скрываем стандартный верхний бар Swagger и блок Petstore */
+    /* Скрываем стандартный топбар Swagger и старый блок Petstore */
     .swagger-ui .topbar,
     .swagger-ui .information-container {
-      display: none;
+      display: none !important;
     }
 
-    /* Наш кастомный заголовок */
+    /* Наш заголовок */
     .klientiks-header {
       max-width: 1200px;
       margin: 0 auto;
@@ -91,15 +91,6 @@
       letter-spacing: 0.4px;
     }
 
-    .info-card ul {
-      margin: 0;
-      padding-left: 18px;
-    }
-
-    .info-card li {
-      margin-bottom: 6px;
-    }
-
     .endpoint {
       display: block;
       background: #11161b;
@@ -113,20 +104,9 @@
       word-break: break-all;
     }
 
-    .tag-recommended {
-      color: #3fb950;
-      font-weight: 600;
-    }
-
-    .tag-legacy {
-      color: #f0883e;
-      font-weight: 600;
-    }
-
-    .tag-session {
-      color: #58a6ff;
-      font-weight: 600;
-    }
+    .tag-recommended { color: #3fb950; font-weight: 600; }
+    .tag-legacy { color: #f0883e; font-weight: 600; }
+    .tag-session { color: #58a6ff; font-weight: 600; }
 
     .quick-meta {
       display: flex;
@@ -142,6 +122,18 @@
       border: 1px solid #2b3543;
       padding: 4px 10px;
       border-radius: 6px;
+    }
+
+    .auth-note {
+      margin-top: 16px;
+      background: #1c232b;
+      border: 1px solid #2b3543;
+      border-left: 4px solid #16a8e1;
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #c9d7e4;
     }
 
     details.path-params {
@@ -173,10 +165,7 @@
       vertical-align: top;
     }
 
-    details.path-params th {
-      color: #9fb0c2;
-      font-weight: 500;
-    }
+    details.path-params th { color: #9fb0c2; font-weight: 500; }
 
     code {
       background: #11161b;
@@ -186,62 +175,291 @@
       font-size: 13px;
     }
 
-    /* Отступ для самого Swagger UI */
+    /* ===== ТЁМНАЯ ТЕМА SWAGGER UI ===== */
+    .swagger-ui {
+      color: #e6edf3;
+      font-family: inherit;
+    }
+
+    .swagger-ui .scheme-container {
+      background: #1c232b !important;
+      border: 1px solid #2b3543;
+      border-radius: 10px;
+      box-shadow: none !important;
+      padding: 12px 18px;
+      margin: 16px 0;
+    }
+
+    /* Прячем выпадающий список Servers, оставляя кнопку Authorize */
+    .swagger-ui .scheme-container .schemes-server-container {
+      display: none !important;
+    }
+
+    .swagger-ui .scheme-container .schemes.wrapper {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      padding: 0;
+    }
+
+    .swagger-ui .btn.authorize {
+      color: #49cc90 !important;
+      border-color: #49cc90 !important;
+      background: transparent !important;
+      font-weight: 600;
+    }
+    .swagger-ui .btn.authorize svg { fill: #49cc90 !important; }
+
+    /* Заголовки групп (Clients, Calls, Appointments) */
+    .swagger-ui .opblock-tag {
+      color: #e6edf3 !important;
+      border-bottom: 1px solid #2b3543 !important;
+      font-size: 22px;
+    }
+    .swagger-ui .opblock-tag small {
+      color: #9fb0c2 !important;
+      font-size: 14px;
+    }
+
+    /* Карточки методов */
+    .swagger-ui .opblock {
+      background: #1c232b !important;
+      border: 1px solid #2b3543 !important;
+      border-radius: 8px;
+      box-shadow: none !important;
+      margin-bottom: 12px;
+    }
+    .swagger-ui .opblock .opblock-summary {
+      border-color: #2b3543 !important;
+    }
+    .swagger-ui .opblock.opblock-get {
+      background: rgba(22, 168, 225, 0.08) !important;
+      border-color: #16a8e1 !important;
+    }
+    .swagger-ui .opblock.opblock-get .opblock-summary {
+      border-color: #16a8e1 !important;
+    }
+    .swagger-ui .opblock.opblock-get .opblock-summary-method {
+      background: #16a8e1 !important;
+      color: #06121c !important;
+      font-weight: 700;
+    }
+    .swagger-ui .opblock-summary-path {
+      color: #e6edf3 !important;
+      font-weight: 600;
+    }
+    .swagger-ui .opblock-summary-description {
+      color: #9fb0c2 !important;
+    }
+
+    /* Описание и текст внутри методов */
+    .swagger-ui .markdown p,
+    .swagger-ui .renderedMarkdown p,
+    .swagger-ui .opblock-description-wrapper p,
+    .swagger-ui .opblock-external-docs-wrapper p {
+      color: #c9d7e4 !important;
+    }
+
+    .swagger-ui code {
+      background: #11161b !important;
+      color: #7ee0ff !important;
+      border: 1px solid #2b3543;
+      border-radius: 4px;
+      padding: 2px 5px;
+    }
+
+    .swagger-ui pre {
+      background: #0d1117 !important;
+      color: #c9d7e4 !important;
+      border: 1px solid #2b3543;
+      border-radius: 8px;
+    }
+
+    /* Заголовок Parameters / Responses */
+    .swagger-ui .opblock-section-header {
+      background: #1c232b !important;
+      border: 1px solid #2b3543 !important;
+      border-radius: 8px;
+      box-shadow: none !important;
+    }
+    .swagger-ui .opblock-section-header h4,
+    .swagger-ui .opblock-section-header label {
+      color: #e6edf3 !important;
+    }
+
+    /* Таблица параметров */
+    .swagger-ui table.parameters {
+      background: transparent;
+    }
+    .swagger-ui table.parameters thead th {
+      color: #9fb0c2 !important;
+      border-bottom: 1px solid #2b3543 !important;
+    }
+    .swagger-ui table.parameters tbody td {
+      color: #c9d7e4 !important;
+      border-bottom: 1px solid #2b3543 !important;
+      background: transparent !important;
+    }
+    .swagger-ui .parameter__name {
+      color: #e6edf3 !important;
+      font-weight: 600;
+    }
+    .swagger-ui .parameter__name.required:after {
+      color: #ff7b72 !important;
+    }
+    .swagger-ui .parameter__type {
+      color: #7ee0ff !important;
+    }
+    .swagger-ui .parameter__in {
+      color: #9fb0c2 !important;
+    }
+    .swagger-ui .parameter__deprecated {
+      color: #f0883e !important;
+    }
+
+    /* Поля ввода: тёмные, читаемые */
+    .swagger-ui input[type="text"],
+    .swagger-ui input[type="email"],
+    .swagger-ui input[type="password"],
+    .swagger-ui select,
+    .swagger-ui textarea {
+      background: #11161b !important;
+      color: #e6edf3 !important;
+      border: 1px solid #3b4756 !important;
+      border-radius: 6px !important;
+      padding: 6px 10px !important;
+      box-shadow: none !important;
+    }
+    .swagger-ui input::placeholder,
+    .swagger-ui textarea::placeholder {
+      color: #7d8b99 !important;
+      opacity: 1;
+    }
+    .swagger-ui input:disabled,
+    .swagger-ui select:disabled,
+    .swagger-ui textarea:disabled {
+      background: #161c22 !important;
+      color: #9fb0c2 !important;
+      border-color: #2b3543 !important;
+      -webkit-text-fill-color: #9fb0c2 !important;
+      opacity: 1 !important;
+    }
+
+    /* Кнопки */
+    .swagger-ui .btn {
+      font-family: inherit;
+      border-radius: 6px;
+      box-shadow: none !important;
+    }
+    .swagger-ui .btn.try-out__btn {
+      background: #16a8e1 !important;
+      color: #06121c !important;
+      border: 1px solid #16a8e1 !important;
+      font-weight: 700;
+    }
+    .swagger-ui .btn.try-out__btn:hover {
+      background: #3bbbe8 !important;
+    }
+    .swagger-ui .btn.try-out__btn.cancel {
+      background: #2b3543 !important;
+      color: #e6edf3 !important;
+      border-color: #3b4756 !important;
+    }
+    .swagger-ui .btn.execute {
+      background: #238636 !important;
+      color: #ffffff !important;
+      border: 1px solid #238636 !important;
+      font-weight: 700;
+    }
+    .swagger-ui .btn.execute:hover {
+      background: #2ea043 !important;
+    }
+    .swagger-ui .btn-clear {
+      background: transparent !important;
+      color: #9fb0c2 !important;
+      border: 1px solid #2b3543 !important;
+    }
+
+    /* Блок ответов и curl */
+    .swagger-ui .responses-wrapper {
+      background: #141a20 !important;
+    }
+    .swagger-ui .responses-inner {
+      padding: 16px;
+      background: #141a20 !important;
+    }
+    .swagger-ui .responses-table {
+      background: #1c232b !important;
+      border: 1px solid #2b3543;
+      border-radius: 8px;
+    }
+    .swagger-ui .responses-table thead th {
+      color: #9fb0c2 !important;
+      border-bottom: 1px solid #2b3543 !important;
+    }
+    .swagger-ui .responses-table td {
+      color: #c9d7e4 !important;
+      border-bottom: 1px solid #2b3543 !important;
+    }
+    .swagger-ui .response-col_status {
+      color: #7ee0ff !important;
+    }
+    .swagger-ui .response-col_description {
+      color: #c9d7e4 !important;
+    }
+    .swagger-ui .curl-command {
+      background: #0d1117 !important;
+      border: 1px solid #2b3543;
+      border-radius: 8px;
+    }
+    .swagger-ui .curl-command .curl {
+      background: #0d1117 !important;
+      color: #c9d7e4 !important;
+    }
+    .swagger-ui .live-response {
+      background: #0d1117 !important;
+      color: #c9d7e4 !important;
+    }
+
+    /* Модальное окно Authorize */
+    .swagger-ui .modal-ux {
+      background: #1c232b !important;
+      border: 1px solid #2b3543 !important;
+      color: #e6edf3 !important;
+    }
+    .swagger-ui .modal-ux-header {
+      border-bottom: 1px solid #2b3543 !important;
+    }
+    .swagger-ui .modal-ux-header h3 {
+      color: #ffffff !important;
+    }
+    .swagger-ui .auth-container {
+      background: #1c232b !important;
+      border-bottom: 1px solid #2b3543 !important;
+    }
+    .swagger-ui .auth-container .auth-btn-wrapper .btn.modal-btn.auth.authorize {
+      background: #238636 !important;
+      color: #ffffff !important;
+      border-color: #238636 !important;
+    }
+
+    /* Блок ошибок валидации */
+    .swagger-ui .validation-errors {
+      background: #3b1d1d !important;
+      border: 1px solid #f85149 !important;
+      border-radius: 8px;
+      color: #ffd7d5 !important;
+    }
+
     #swagger-ui {
       max-width: 1200px;
       margin: 0 auto;
       padding: 10px 20px 40px;
     }
-    /* Тёмная панель вместо белой */
-.swagger-ui .scheme-container {
-  background: #1c232b;
-  border: 1px solid #2b3543;
-  border-radius: 10px;
-  box-shadow: none;
-  padding: 12px 18px;
-  margin: 16px 0;
-}
-
-/* Прячем только выбор Schemes (HTTP/HTTPS), оставляя Authorize */
-.swagger-ui .scheme-container .schemes-server-container {
-  display: none;
-}
-
-/* Выравниваем кнопку Authorize по правому краю */
-.swagger-ui .scheme-container .schemes.wrapper {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  padding: 0;
-}
-
-/* Аккуратная кнопка Authorize на тёмном фоне */
-.swagger-ui .btn.authorize {
-  color: #49cc90;
-  border-color: #49cc90;
-  background: transparent;
-}
-.swagger-ui .btn.authorize svg {
-  fill: #49cc90;
-}
-
-/* Короткая памятка про авторизацию */
-.auth-note {
-  margin-top: 16px;
-  background: #1c232b;
-  border: 1px solid #2b3543;
-  border-left: 4px solid #16a8e1;
-  border-radius: 8px;
-  padding: 12px 16px;
-  font-size: 14px;
-  line-height: 1.5;
-  color: #c9d7e4;
-}
   </style>
 </head>
 <body>
 
-  <!-- Кастомная шапка Клиентикс CRM -->
   <header class="klientiks-header">
     <div class="brand-row">
       <img src="./logo.png" alt="Клиентикс CRM" class="brand-logo" />
@@ -252,72 +470,31 @@
     </div>
 
     <div class="quick-meta">
+      <span>⚡ Только метод <b>GET</b></span>
       <span>🔑 Включение: <b>Настройки → API</b></span>
       <span>📊 Лимит: <b>60 запросов/мин</b> на account_id с IP</span>
       <span>📄 Выдача: <b>до 100</b> (по умолчанию 50, параметр <code>limit</code>)</span>
     </div>
+
     <div class="auth-note">
-       <strong>Про тестирование и кнопку Authorize:</strong>
-        кнопка нужна для отправки тестовых запросов через <b>Try it out</b> — введённый токен хранится только в браузере.
-        Настройки API и токен выдаются в Клиентикс CRM: <code>Меню → Настройки → API</code>
-        (<code>account_id</code>, <code>user_id</code>, <code>[access_token]</code>).
-        Переключатель <code>Schemes</code> скрыт — используется только <code>HTTPS</code>.
-    </div>
-    <div class="info-grid">
-      <div class="info-card">
-        <h3>1. В авторизованной сессии</h3>
-        <p>Токен передавать не требуется.</p>
-        <span class="endpoint">https://klientiks.ru/clientix/Restapi/{action}/m/{method}</span>
-        <p style="margin:6px 0 0;"><span class="tag-session">Пример:</span></p>
-        <span class="endpoint">https://klientiks.ru/clientix/Restapi/list/m/getBalances</span>
-      </div>
-
-      <div class="info-card">
-        <h3>2. Вне сессии — Bearer-заголовок</h3>
-        <p><span class="tag-recommended">Рекомендуемый способ</span></p>
-        <span class="endpoint">https://klientiks.ru/clientix/Restapi/{action}/a/{account_id}/u/{user_id}/m/{method}</span>
-        <p style="margin:6px 0 0;">Заголовок:</p>
-        <span class="endpoint">Authorization: Bearer [access_token]</span>
-      </div>
-
-      <div class="info-card">
-        <h3>3. Вне сессии — токен в URL</h3>
-        <p><span class="tag-legacy">Устаревший способ</span> — не рекомендуется для новых интеграций (токен может попасть в логи и историю).</p>
-        <span class="endpoint">https://klientiks.ru/clientix/Restapi/{action}/a/{account_id}/u/{user_id}/t/{token}/m/{method}</span>
-      </div>
+      <strong>Про тестирование и кнопку «Авторизация»:</strong>
+      чтобы разблокировать поля метода, нажмите <b>«Попробовать»</b> (Try it out).
+      Введённый токен хранится только в вашем браузере.
+      Настройки API и токен выдаются в Клиентикс CRM: <code>Настройки → API</code>
+      (<code>account_id</code>, <code>user_id</code>, <code>[access_token]</code>).
+      Переключатель <code>Servers</code> скрыт — используется только <code>HTTPS</code>.
     </div>
 
     <details class="path-params">
       <summary>Расшифровка параметров URL и правил передачи query-параметров</summary>
       <table>
-        <tr>
-          <th>Параметр</th>
-          <th>Назначение</th>
-        </tr>
-        <tr>
-          <td><code>{action}</code></td>
-          <td><code>list</code> — получение данных, <code>add</code> — добавление сущности, <code>edit</code> — редактирование сущности</td>
-        </tr>
-        <tr>
-          <td><code>{method}</code></td>
-          <td>Метод или сущность API</td>
-        </tr>
-        <tr>
-          <td><code>{account_id}</code></td>
-          <td>API ID аккаунта (нужен вне авторизованной сессии)</td>
-        </tr>
-        <tr>
-          <td><code>{user_id}</code></td>
-          <td>API ID пользователя (нужен вне авторизованной сессии)</td>
-        </tr>
-        <tr>
-          <td><code>[access_token]</code></td>
-          <td>API-токен в HTTP-заголовке <code>Authorization: Bearer ...</code></td>
-        </tr>
-        <tr>
-          <td><code>{token}</code></td>
-          <td>API-токен в URL (только устаревший способ)</td>
-        </tr>
+        <tr><th>Параметр</th><th>Назначение</th></tr>
+        <tr><td><code>{action}</code></td><td><code>list</code> — получение данных, <code>add</code> — добавление сущности, <code>edit</code> — редактирование сущности</td></tr>
+        <tr><td><code>{method}</code></td><td>Метод или сущность API</td></tr>
+        <tr><td><code>{account_id}</code></td><td>API ID аккаунта (нужен вне авторизованной сессии)</td></tr>
+        <tr><td><code>{user_id}</code></td><td>API ID пользователя (нужен вне авторизованной сессии)</td></tr>
+        <tr><td><code>[access_token]</code></td><td>API-токен в HTTP-заголовке <code>Authorization: Bearer ...</code></td></tr>
+        <tr><td><code>{token}</code></td><td>API-токен в URL (только устаревший способ)</td></tr>
       </table>
       <p style="margin-bottom:0; color:#9fb0c2;">
         Query-параметры передаются после знака <code>?</code>, несколько параметров разделяются символом <code>&amp;</code>.
@@ -325,7 +502,6 @@
     </details>
   </header>
 
-  <!-- Контейнер Swagger UI -->
   <div id="swagger-ui"></div>
 
   <script src="https://unpkg.com/swagger-ui-dist@5/swagger-ui-bundle.js" charset="UTF-8"></script>
@@ -335,10 +511,90 @@
         url: "./swagger.yaml",
         dom_id: "#swagger-ui",
         deepLinking: true,
-        presets: [
-          SwaggerUIBundle.presets.apis
-        ]
+        presets: [SwaggerUIBundle.presets.apis]
       });
+
+      // Автоперевод интерфейсных надписей Swagger UI на русский
+      const dict = {
+        "Parameters": "Параметры",
+        "Name": "Имя",
+        "Description": "Описание",
+        "Example": "Пример",
+        "Example :": "Пример:",
+        "Example:": "Пример:",
+        "Try it out": "Попробовать",
+        "Cancel": "Отмена",
+        "Execute": "Выполнить",
+        "Clear": "Очистить",
+        "Responses": "Ответы",
+        "Request URL": "URL запроса",
+        "Server response": "Ответ сервера",
+        "Response body": "Тело ответа",
+        "Response headers": "Заголовки ответа",
+        "Code": "Код",
+        "Details": "Подробности",
+        "Authorize": "Авторизация",
+        "Close": "Закрыть",
+        "required": "обязательно",
+        "string": "строка",
+        "integer": "целое",
+        "number": "число",
+        "boolean": "логическое",
+        "array": "массив",
+        "object": "объект",
+        "(path)": "(путь)",
+        "(query)": "(параметр запроса)",
+        "(header)": "(заголовок)",
+        "No parameters": "Нет параметров",
+        "Undocumented": "Без описания",
+        "Request body": "Тело запроса",
+        "Media type": "Тип содержимого",
+        "Links": "Связи",
+        "No links": "Нет связей",
+        "Schemas": "Схемы",
+        "Models": "Модели",
+        "Loading...": "Загрузка...",
+        "Fetch error": "Ошибка запроса",
+        "Expand all": "Развернуть всё",
+        "Collapse all": "Свернуть всё",
+        "Download": "Скачать",
+        "Authorized": "Авторизовано",
+        "Available authorizations": "Доступные способы авторизации",
+        "Logout": "Выйти",
+        "Scopes": "Области доступа",
+        "Value": "Значение",
+        "Copy": "Копировать",
+        "Failed to fetch": "Не удалось выполнить запрос"
+      };
+
+      const skipParents = new Set(["CODE", "PRE", "SCRIPT", "STYLE"]);
+
+      function translateNode(node) {
+        if (node.nodeType === Node.TEXT_NODE) {
+          const parent = node.parentElement;
+          if (parent && skipParents.has(parent.tagName)) return;
+          if (parent && parent.closest(".curl, .microlight, .highlight-code, .opblock-summary-path, .model-example")) return;
+
+          const raw = node.nodeValue;
+          const trimmed = raw.trim();
+          if (dict[trimmed]) {
+            node.nodeValue = raw.replace(trimmed, dict[trimmed]);
+          }
+        } else if (node.nodeType === Node.ELEMENT_NODE) {
+          if (skipParents.has(node.tagName)) return;
+          if (node.classList && (node.classList.contains("curl") || node.classList.contains("microlight") || node.classList.contains("highlight-code") || node.classList.contains("opblock-summary-path"))) return;
+          for (const child of node.childNodes) {
+            translateNode(child);
+          }
+        }
+      }
+
+      const root = document.getElementById("swagger-ui");
+      const observer = new MutationObserver(() => {
+        translateNode(root);
+      });
+      observer.observe(root, { childList: true, subtree: true });
+      setTimeout(() => translateNode(root), 300);
     };
   </script>
 </body>
