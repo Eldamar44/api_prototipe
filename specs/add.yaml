@@ -1,0 +1,149 @@
+openapi: 3.0.3
+info:
+  title: Добавление сущности — API Клиентикс CRM
+  version: "1.0"
+servers:
+  - url: https://klientiks.ru/clientix/Restapi
+
+tags:
+  - name: Добавление сущности
+    description: Методы action=add
+
+paths:
+  /add/a/{account_id}/u/{user_id}/m/Clients/:
+    get:
+      tags: [Добавление сущности]
+      summary: Добавить клиента
+      description: Создаёт нового клиента.
+      operationId: addClient
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '../common.yaml#/components/parameters/accountId'
+        - $ref: '../common.yaml#/components/parameters/userId'
+        - name: phone
+          in: query
+          required: true
+          description: Телефон клиента
+          schema: { type: string }
+          example: "71234445566"
+        - name: first_name
+          in: query
+          required: true
+          description: Имя клиента
+          schema: { type: string }
+          example: "Иван"
+        - name: patron_name
+          in: query
+          required: false
+          description: Отчество клиента
+          schema: { type: string }
+          example: "Иванович"
+        - name: second_name
+          in: query
+          required: false
+          description: Фамилия клиента
+          schema: { type: string }
+          example: "Иванов"
+        - name: email
+          in: query
+          required: false
+          description: Email клиента
+          schema: { type: string, format: email }
+          example: "test@test.com"
+        - name: client_groups
+          in: query
+          required: false
+          description: Группы через запятую
+          schema: { type: string }
+          example: "Новенький"
+        - name: living_address
+          in: query
+          required: false
+          description: Адрес клиента
+          schema: { type: string }
+          example: "Невский проспект, 25"
+        - name: sex
+          in: query
+          required: false
+          description: "Пол (1 — мужской, 0 — женский)"
+          schema: { type: integer, enum: [0, 1] }
+          example: 1
+        - name: appointment_confirmation_sms
+          in: query
+          required: false
+          description: "Согласие на SMS (1 — да, 0 — нет)"
+          schema: { type: integer, enum: [0, 1] }
+          example: 1
+        - name: lead_source
+          in: query
+          required: false
+          description: Источник клиента
+          schema: { type: string }
+          example: "Газета"
+      responses:
+        '200': { description: Запрос выполнен }
+        '401': { description: Неавторизованный запрос }
+        '429': { description: Превышен лимит запросов }
+
+  /add/a/{account_id}/u/{user_id}/m/Calls/:
+    get:
+      tags: [Добавление сущности]
+      summary: Добавить звонок
+      description: Создаёт запись о звонке или уведомляет о входящем.
+      operationId: addCall
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '../common.yaml#/components/parameters/accountId'
+        - $ref: '../common.yaml#/components/parameters/userId'
+        - name: phone
+          in: query
+          required: true
+          description: Телефон клиента
+          schema: { type: string }
+          example: "74445550011"
+        - name: type
+          in: query
+          required: true
+          description: Тип звонка
+          schema: { type: string, enum: [INCOMING, OUTGOING] }
+          example: "INCOMING"
+        - name: status
+          in: query
+          required: true
+          description: Статус звонка
+          schema: { type: string }
+          example: "ANSWERED"
+        - name: duration
+          in: query
+          required: true
+          description: Длительность, сек
+          schema: { type: integer }
+          example: 60
+        - name: ext
+          in: query
+          required: true
+          description: Добавочный номер
+          schema: { type: string }
+          example: "1234"
+        - name: callid
+          in: query
+          required: true
+          description: Идентификатор звонка
+          schema: { type: string }
+          example: "150710871688943"
+        - name: cmd
+          in: query
+          required: true
+          description: "event — входящий, history — запись"
+          schema: { type: string, enum: [event, history] }
+          example: "event"
+      responses:
+        '200': { description: Запрос выполнен }
+        '401': { description: Неавторизованный запрос }
+
+components:
+  securitySchemes:
+    bearerAuth:
+      $ref: '../common.yaml#/components/securitySchemes/bearerAuth'
