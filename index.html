@@ -64,7 +64,6 @@
       vertical-align: middle;
     }
 
-    /* Вкладки крупных разделов */
     .section-tabs {
       display: flex;
       flex-wrap: wrap;
@@ -150,14 +149,13 @@
       font-size: 12px;
     }
 
-    /* ===== КОМПАКТНАЯ ТЁМНАЯ ТЕМА SWAGGER ===== */
+    /* ===== ТЁМНАЯ ТЕМА SWAGGER ===== */
     .swagger-ui {
       color: #e6edf3;
       font-family: inherit;
       font-size: 13px;
     }
 
-    /* Поиск (filter) */
     .swagger-ui .filter .operation-filter-input {
       background: #11161b !important;
       color: #e6edf3 !important;
@@ -198,7 +196,6 @@
     }
     .swagger-ui .btn.authorize svg { fill: #49cc90 !important; }
 
-    /* Заголовки групп */
     .swagger-ui .opblock-tag {
       color: #e6edf3 !important;
       border-bottom: 1px solid #2b3543 !important;
@@ -212,7 +209,6 @@
       font-weight: 400;
     }
 
-    /* Карточки методов (свёрнутые) */
     .swagger-ui .opblock {
       background: #1c232b !important;
       border: 1px solid #2b3543 !important;
@@ -310,7 +306,7 @@
       font-size: 12px !important;
     }
 
-    /* Компактная таблица параметров */
+    /* ===== ЧИСТАЯ ТАБЛИЦА ПАРАМЕТРОВ ===== */
     .swagger-ui table.parameters {
       width: 100% !important;
       border-collapse: collapse;
@@ -323,13 +319,20 @@
       display: block;
       width: 100%;
     }
+
+    /* Скрываем пустые строки, если вдруг остались от неразрешённых ref */
+    .swagger-ui table.parameters tbody tr.parameters:not(:has(.parameter__name)) {
+      display: none !important;
+    }
+
     .swagger-ui table.parameters tbody tr.parameters {
-      display: grid;
-      grid-template-columns: 210px 1fr;
-      gap: 10px;
-      padding: 5px 8px;
+      display: grid !important;
+      grid-template-columns: 210px 1fr !important;
+      column-gap: 16px;
+      row-gap: 2px;
+      align-items: start !important;
+      padding: 7px 8px !important;
       border-bottom: 1px solid #2b3543;
-      align-items: baseline;
     }
     .swagger-ui table.parameters tbody tr.parameters:last-child {
       border-bottom: none;
@@ -342,88 +345,126 @@
       width: auto !important;
     }
 
+    /* Левая колонка: имя + бейджи типа/расположения в одну строку */
     .swagger-ui .parameters-col_name {
-      font-size: 12.5px;
+      display: flex !important;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 6px;
       line-height: 1.3;
     }
     .swagger-ui .parameters-col_name > div {
-      display: inline-block;
-      margin-right: 5px;
-      vertical-align: baseline;
+      margin: 0 !important;
+      display: inline-flex !important;
+      align-items: center;
     }
     .swagger-ui .parameter__name {
-      color: #e6edf3 !important;
-      font-weight: 600;
+      color: #ffffff !important;
+      font-weight: 700;
       font-size: 13px !important;
       margin: 0 !important;
     }
     .swagger-ui .parameter__name.required:after {
-      content: " *обяз.";
+      content: " *";
       color: #ff7b72 !important;
-      font-weight: 400;
-      font-size: 11px;
+      font-weight: 700;
     }
     .swagger-ui .parameter__type {
       color: #7ee0ff !important;
-      font-size: 11.5px !important;
+      background: #11161b;
+      border: 1px solid #2b3543;
+      border-radius: 4px;
+      padding: 1px 6px !important;
+      font-size: 11px !important;
       margin: 0 !important;
     }
     .swagger-ui .parameter__in {
-      color: #7d8b99 !important;
-      font-size: 11.5px !important;
-      font-style: normal;
+      color: #9fb0c2 !important;
+      background: #11161b;
+      border: 1px solid #2b3543;
+      border-radius: 4px;
+      padding: 1px 6px !important;
+      font-size: 11px !important;
+      font-style: normal !important;
       margin: 0 !important;
     }
+    .swagger-ui .parameter__in:empty {
+      display: none !important;
+    }
 
+    /* Правая колонка: описание + пример + допустимые значения без пропусков */
     .swagger-ui .parameters-col_description {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      align-items: baseline !important;
+      gap: 3px 12px !important;
       color: #c9d7e4 !important;
       font-size: 12.5px !important;
-      line-height: 1.35;
-    }
-    .swagger-ui .parameters-col_description > div {
-      display: inline;
-      margin-right: 8px;
-    }
-    .swagger-ui .parameters-col_description code {
-      background: #11161b !important;
-      color: #7ee0ff !important;
-      border: 1px solid #2b3543;
-      padding: 1px 4px;
-      font-size: 11.5px;
-      border-radius: 3px;
-    }
-    .swagger-ui .parameters-col_description pre {
-      display: inline !important;
-      background: #11161b !important;
-      color: #7ee0ff !important;
-      border: 1px solid #2b3543;
-      border-radius: 3px;
-      padding: 1px 4px !important;
-      margin: 0 !important;
-      font-size: 11.5px !important;
+      line-height: 1.4 !important;
     }
 
-    /* До нажатия "Попробовать" — без полей ввода */
+    .swagger-ui .parameters-col_description > div,
+    .swagger-ui .parameters-col_description > p {
+      display: inline-flex !important;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    .swagger-ui .parameters-col_description .renderedMarkdown,
+    .swagger-ui .parameters-col_description .renderedMarkdown p {
+      display: inline !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      color: #e6edf3 !important;
+      font-size: 12.5px !important;
+    }
+
+    .swagger-ui .parameters-col_description em,
+    .swagger-ui .parameters-col_description i {
+      font-style: normal !important;
+      color: #9fb0c2 !important;
+      font-size: 12px !important;
+    }
+
+    .swagger-ui .parameters-col_description code,
+    .swagger-ui .parameters-col_description pre {
+      display: inline-block !important;
+      background: #11161b !important;
+      color: #7ee0ff !important;
+      border: 1px solid #2b3543;
+      border-radius: 4px;
+      padding: 1px 6px !important;
+      margin: 0 !important;
+      font-size: 11.5px !important;
+      line-height: 1.35 !important;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    /* Поле ввода — отдельной строкой только в режиме "Попробовать" */
     .swagger-ui .opblock:not(.is-trying) .parameters-col_description input,
     .swagger-ui .opblock:not(.is-trying) .parameters-col_description select,
     .swagger-ui .opblock:not(.is-trying) .parameters-col_description textarea,
-    .swagger-ui .opblock:not(.is-trying) .parameters-col_description div:has(> input),
-    .swagger-ui .opblock:not(.is-trying) .parameters-col_description div:has(> select),
-    .swagger-ui .opblock:not(.is-trying) .parameters-col_description div:has(> textarea),
+    .swagger-ui .opblock:not(.is-trying) .parameters-col_description > div:has(input),
+    .swagger-ui .opblock:not(.is-trying) .parameters-col_description > div:has(select),
+    .swagger-ui .opblock:not(.is-trying) .parameters-col_description > div:has(textarea),
     .swagger-ui .opblock:not(.is-trying) .parameters-container .btn.execute,
     .swagger-ui .opblock:not(.is-trying) .btn-clear {
       display: none !important;
     }
 
-    /* После нажатия "Попробовать" */
     .swagger-ui .opblock.is-trying .parameters-col_description .param-extra {
       display: none !important;
     }
+
     .swagger-ui .opblock.is-trying .parameters-col_description > div:has(input),
     .swagger-ui .opblock.is-trying .parameters-col_description > div:has(select),
     .swagger-ui .opblock.is-trying .parameters-col_description > div:has(textarea) {
+      flex: 0 0 100% !important;
       display: block !important;
-      margin-top: 5px;
+      margin-top: 4px !important;
     }
 
     .swagger-ui input[type="text"],
@@ -465,9 +506,8 @@
       padding: 6px 8px !important;
       font-size: 12.5px !important;
     }
-    .swagger-ui .response-col_status {
-      color: #7ee0ff !important;
-    }
+    .swagger-ui .response-col_status { color: #7ee0ff !important; }
+
     .swagger-ui .curl-command,
     .swagger-ui .curl-command .curl,
     .swagger-ui .live-response {
@@ -516,6 +556,7 @@
       <span>🔑 Включение: <b>Настройки → API</b></span>
       <span>📊 Лимит: <b>60 req/мин</b> на account_id с IP</span>
       <span>📄 Выдача: <b>до 100</b> (по умолчанию 50, <code>limit</code>)</span>
+      <span>✱ — обязательный параметр</span>
     </div>
 
     <details class="path-params">
@@ -555,12 +596,11 @@
         "urls.primaryName": sections[0].name,
         dom_id: "#swagger-ui",
         deepLinking: true,
-        docExpansion: "list", // группы открыты, методы свёрнуты в одну строку
-        filter: true,         // поиск по методам
+        docExpansion: "list",
+        filter: true,
         presets: [SwaggerUIBundle.presets.apis]
       });
 
-      // Переключение вкладок разделов
       const tabs = document.querySelectorAll(".section-tab");
       tabs.forEach(tab => {
         tab.addEventListener("click", () => {
@@ -572,7 +612,6 @@
         });
       });
 
-      // Перевод интерфейсных надписей
       const dict = {
         "Parameters": "Параметры",
         "Name": "Имя",
@@ -582,7 +621,7 @@
         "Example:": "Пример:",
         "Available values :": "Допустимые:",
         "Available values:": "Допустимые:",
-        "Available values": "Допустимые значения",
+        "Available values": "Допустимые",
         "Try it out": "Попробовать",
         "Cancel": "Отмена",
         "Execute": "Выполнить",
@@ -603,16 +642,7 @@
         "array": "массив",
         "object": "объект",
         "No parameters": "Нет параметров",
-        "Undocumented": "Без описания",
-        "Expand all": "Развернуть всё",
-        "Collapse all": "Свернуть всё",
-        "Authorized": "Авторизовано",
-        "Available authorizations": "Доступные способы авторизации",
-        "Logout": "Выйти",
-        "Value": "Значение",
-        "Copy": "Копировать",
-        "Filter by tag": "Фильтр по разделу",
-        "Filter": "Поиск"
+        "Undocumented": "Без описания"
       };
 
       const skipParents = new Set(["CODE", "PRE", "SCRIPT", "STYLE"]);
@@ -625,6 +655,7 @@
           const raw = node.nodeValue;
           const trimmed = raw.trim();
           if (dict[trimmed]) node.nodeValue = raw.replace(trimmed, dict[trimmed]);
+          else if (trimmed === " :") node.nodeValue = raw.replace(" :", ":");
         } else if (node.nodeType === Node.ELEMENT_NODE) {
           if (skipParents.has(node.tagName)) return;
           if (node.classList && (node.classList.contains("curl") || node.classList.contains("microlight") || node.classList.contains("highlight-code") || node.classList.contains("opblock-summary-path"))) return;
@@ -633,12 +664,20 @@
       }
 
       function enhanceSwagger() {
+        // Перевод placeholder поиска
+        document.querySelectorAll(".swagger-ui .operation-filter-input").forEach(inp => {
+          inp.setAttribute("placeholder", "Поиск по методу или пути...");
+        });
+
+        // Красивые подписи в бейджах вместо (path)/(query)
         document.querySelectorAll(".swagger-ui .parameter__in").forEach(el => {
           const t = el.textContent.trim();
-          if (t === "(path)") el.textContent = "(в пути)";
-          else if (t === "(query)") el.textContent = "(GET)";
-          else if (t === "(header)") el.textContent = "(заголовок)";
+          if (t === "(path)") el.textContent = "путь";
+          else if (t === "(query)") el.textContent = "GET";
+          else if (t === "(header)") el.textContent = "заголовок";
+          else if (t === "()") el.textContent = "";
         });
+
         document.querySelectorAll(".swagger-ui .parameters-col_description").forEach(td => {
           for (const child of td.children) {
             if (child.matches("input, select, textarea") || child.querySelector("input, select, textarea")) continue;
