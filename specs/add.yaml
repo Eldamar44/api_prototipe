@@ -95,8 +95,8 @@ paths:
       security:
         - bearerAuth: []
       parameters:
-        - $ref: '../common.yaml#/components/parameters/accountId'
-        - $ref: '../common.yaml#/components/parameters/userId'
+        - $ref: './common.yaml#/components/parameters/accountId'
+        - $ref: './common.yaml#/components/parameters/userId'
         - name: phone
           in: query
           required: true
@@ -146,4 +146,4 @@ paths:
 components:
   securitySchemes:
     bearerAuth:
-      $ref: '../common.yaml#/components/securitySchemes/bearerAuth'
+      $ref: './common.yaml#/components/securitySchemes/bearerAuth'
