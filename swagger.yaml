@@ -2,7 +2,7 @@ openapi: 3.0.3
 info:
   title: API Клиентикс CRM
   version: "1.0"
-  description: Документация API Клиентикс CRM. В интерфейсе показан рекомендуемый способ вызова — вне авторизованной сессии с Bearer-токеном.
+  description: Документация API Клиентикс CRM. Используется метод GET; в интерфейсе показан рекомендуемый способ вызова (Bearer-токен).
 servers:
   - url: https://klientiks.ru/clientix/Restapi
     description: Продакшн-сервер Клиентикс CRM
@@ -20,13 +20,7 @@ paths:
     get:
       tags: [Clients]
       summary: Добавить клиента
-      description: |
-        Добавляет нового клиента. Все параметры передаются в query string (GET).
-
-        Другие варианты URL:
-        • В авторизованной сессии: `/add/m/Clients/`
-        • Рекомендуемый (вне сессии, Bearer): `/add/a/{account_id}/u/{user_id}/m/Clients/`
-        • Устаревший (токен в URL): `/add/a/{account_id}/u/{user_id}/t/{token}/m/Clients/`
+      description: Создаёт нового клиента. Все параметры передаются в URL (GET).
       operationId: addClient
       security:
         - bearerAuth: []
@@ -86,7 +80,7 @@ paths:
         - name: sex
           in: query
           required: false
-          description: Пол клиента (1 — мужской, 0 — женский)
+          description: "Пол клиента (1 — мужской, 0 — женский)"
           schema:
             type: integer
             enum: [0, 1]
@@ -94,7 +88,7 @@ paths:
         - name: appointment_confirmation_sms
           in: query
           required: false
-          description: Согласие на SMS (1 — согласен, 0 — не согласен)
+          description: "Согласие на SMS (1 — согласен, 0 — не согласен)"
           schema:
             type: integer
             enum: [0, 1]
@@ -122,14 +116,7 @@ paths:
     get:
       tags: [Calls]
       summary: Добавить звонок
-      description: |
-        Создаёт запись о звонке или уведомляет о входящем звонке (`cmd=event` / `cmd=history`).
-        По номеру `phone` ищется клиент в базе; если клиента нет — он создаётся.
-
-        Другие варианты URL:
-        • В авторизованной сессии: `/add/m/Calls/`
-        • Рекомендуемый (вне сессии, Bearer): `/add/a/{account_id}/u/{user_id}/m/Calls/`
-        • Устаревший (токен в URL): `/add/a/{account_id}/u/{user_id}/t/{token}/m/Calls/`
+      description: Создаёт запись о звонке или уведомляет о входящем (`cmd=event` / `cmd=history`). Клиент ищется по `phone`, при отсутствии — создаётся.
       operationId: addCall
       security:
         - bearerAuth: []
@@ -139,7 +126,7 @@ paths:
         - name: phone
           in: query
           required: true
-          description: Телефон клиента (по нему идёт поиск или создание клиента)
+          description: Телефон клиента (поиск или создание)
           schema:
             type: string
           example: "74445550011"
@@ -168,14 +155,14 @@ paths:
         - name: duration
           in: query
           required: true
-          description: Длительность звонка в секундах
+          description: Длительность звонка, сек
           schema:
             type: integer
           example: 60
         - name: ext
           in: query
           required: true
-          description: Добавочный номер сотрудника, поднявшего трубку
+          description: Добавочный номер сотрудника
           schema:
             type: string
           example: "1234"
@@ -189,7 +176,7 @@ paths:
         - name: cmd
           in: query
           required: true
-          description: "Команда: event — уведомление о входящем, history — создание записи о звонке"
+          description: "Команда: event — входящий, history — запись о звонке"
           schema:
             type: string
             enum: [event, history]
@@ -210,13 +197,7 @@ paths:
     get:
       tags: [Appointments]
       summary: Добавить визит (одиночная запись)
-      description: |
-        Создаёт визит в режиме одиночной записи. Время (`start_time`, `finish_time`) должно быть кратно 15 минутам.
-
-        Другие варианты URL:
-        • В авторизованной сессии: `/add/m/Appointments/`
-        • Рекомендуемый (вне сессии, Bearer): `/add/a/{account_id}/u/{user_id}/m/Appointments/`
-        • Устаревший (токен в URL): `/add/a/{account_id}/u/{user_id}/t/{token}/m/Appointments/`
+      description: Создаёт визит в режиме одиночной записи. Время начала и окончания кратно 15 минутам.
       operationId: addAppointment
       security:
         - bearerAuth: []
@@ -256,42 +237,42 @@ paths:
         - name: start_datetime
           in: query
           required: true
-          description: Дата начала визита (YYYY-MM-DD)
+          description: Дата начала (YYYY-MM-DD)
           schema:
             type: string
           example: "2017-12-21"
         - name: start_time
           in: query
           required: true
-          description: Время начала визита (HH:MM:SS, кратно 15 минутам)
+          description: Время начала (HH:MM:SS, кратно 15 мин)
           schema:
             type: string
           example: "12:00:00"
         - name: finish_datetime
           in: query
           required: true
-          description: Дата завершения визита (YYYY-MM-DD)
+          description: Дата завершения (YYYY-MM-DD)
           schema:
             type: string
           example: "2017-12-21"
         - name: finish_time
           in: query
           required: true
-          description: Время завершения визита (HH:MM:SS, кратно 15 минутам)
+          description: Время завершения (HH:MM:SS, кратно 15 мин)
           schema:
             type: string
           example: "12:30:00"
         - name: appointed_services
           in: query
           required: false
-          description: Идентификаторы услуг через запятую
+          description: ID услуг через запятую
           schema:
             type: string
           example: "311667,500204"
         - name: subclient_id
           in: query
           required: false
-          description: Идентификатор субклиента (для версии с субклиентами)
+          description: Идентификатор субклиента
           schema:
             type: integer
           example: 12345
@@ -312,7 +293,7 @@ components:
     bearerAuth:
       type: http
       scheme: bearer
-      bearerFormat: API Token
+      bearerFormat: API-токен
       description: "API-токен для заголовка Authorization: Bearer [access_token]"
 
   parameters:
@@ -331,4 +312,4 @@ components:
       description: API ID пользователя
       schema:
         type: string
-      example: "ID пользоваталя"
+      example: "ID пользователя"
