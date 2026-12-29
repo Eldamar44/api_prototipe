@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+  <!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
@@ -192,6 +192,51 @@
       margin: 0 auto;
       padding: 10px 20px 40px;
     }
+    /* Тёмная панель вместо белой */
+.swagger-ui .scheme-container {
+  background: #1c232b;
+  border: 1px solid #2b3543;
+  border-radius: 10px;
+  box-shadow: none;
+  padding: 12px 18px;
+  margin: 16px 0;
+}
+
+/* Прячем только выбор Schemes (HTTP/HTTPS), оставляя Authorize */
+.swagger-ui .scheme-container .schemes-server-container {
+  display: none;
+}
+
+/* Выравниваем кнопку Authorize по правому краю */
+.swagger-ui .scheme-container .schemes.wrapper {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 0;
+}
+
+/* Аккуратная кнопка Authorize на тёмном фоне */
+.swagger-ui .btn.authorize {
+  color: #49cc90;
+  border-color: #49cc90;
+  background: transparent;
+}
+.swagger-ui .btn.authorize svg {
+  fill: #49cc90;
+}
+
+/* Короткая памятка про авторизацию */
+.auth-note {
+  margin-top: 16px;
+  background: #1c232b;
+  border: 1px solid #2b3543;
+  border-left: 4px solid #16a8e1;
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #c9d7e4;
+}
   </style>
 </head>
 <body>
@@ -207,12 +252,17 @@
     </div>
 
     <div class="quick-meta">
-      <span>⚡ Только метод <b>GET</b></span>
       <span>🔑 Включение: <b>Настройки → API</b></span>
       <span>📊 Лимит: <b>60 запросов/мин</b> на account_id с IP</span>
       <span>📄 Выдача: <b>до 100</b> (по умолчанию 50, параметр <code>limit</code>)</span>
     </div>
-
+    <div class="auth-note">
+       <strong>Про тестирование и кнопку Authorize:</strong>
+        кнопка нужна для отправки тестовых запросов через <b>Try it out</b> — введённый токен хранится только в браузере.
+        Настройки API и токен выдаются в Клиентикс CRM: <code>Меню → Настройки → API</code>
+        (<code>account_id</code>, <code>user_id</code>, <code>[access_token]</code>).
+        Переключатель <code>Schemes</code> скрыт — используется только <code>HTTPS</code>.
+    </div>
     <div class="info-grid">
       <div class="info-card">
         <h3>1. В авторизованной сессии</h3>
