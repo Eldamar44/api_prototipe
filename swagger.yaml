@@ -323,7 +323,7 @@ components:
       description: API ID аккаунта
       schema:
         type: string
-      example: "your_account_id"
+      example: "ID аккаунта"
     userId:
       name: user_id
       in: path
@@ -331,4 +331,4 @@ components:
       description: API ID пользователя
       schema:
         type: string
-      example: "your_user_id"
+      example: "ID пользоваталя"
