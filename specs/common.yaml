@@ -4,22 +4,22 @@ components:
       type: http
       scheme: bearer
       bearerFormat: API-токен
-      description: "API-токен для заголовка Authorization: Bearer [access_token]"
+      description: "Вставьте только сам API-токен (без слова Bearer). Swagger сам добавит заголовок Authorization: Bearer [access_token]."
 
   parameters:
     accountId:
       name: account_id
       in: path
       required: true
-      description: API ID аккаунта
+      description: API ID аккаунта (из Настройки → API)
       schema:
         type: string
-      example: "ID аккаунта"
+      example: "УКАЖИТЕ_ACCOUNT_ID"
     userId:
       name: user_id
       in: path
       required: true
-      description: API ID пользователя
+      description: API ID пользователя (из Настройки → API)
       schema:
         type: string
-      example: "ID пользователя"
+      example: "УКАЖИТЕ_USER_ID"
