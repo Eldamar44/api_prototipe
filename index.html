@@ -558,6 +558,11 @@
       <span>📄 Выдача: <b>до 100</b> (по умолчанию 50, <code>limit</code>)</span>
       <span>✱ — обязательный параметр</span>
     </div>
+      <div class="auth-note">
+      <strong>Авторизация:</strong> нажмите кнопку <b>«Авторизация»</b> справа, вставьте API-токен
+      (только токен, без <code>Bearer</code>) и нажмите «Authorize». Затем нажмите <b>«Попробовать»</b> в методе.
+      Токен хранится только в вашем браузере. Получить его: <code>Настройки → API</code> в CRM.
+    </div>
 
     <details class="path-params">
       <summary>Форматы URL и общие параметры пути</summary>
@@ -598,6 +603,7 @@
         deepLinking: true,
         docExpansion: "list",
         filter: true,
+        persistAuthorization: true, // <-- токен сохраняется в браузере
         presets: [SwaggerUIBundle.presets.apis]
       });
 
